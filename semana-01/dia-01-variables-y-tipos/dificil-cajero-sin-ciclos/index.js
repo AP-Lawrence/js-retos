@@ -32,3 +32,26 @@ totalPiezas += b20;
 const b10 = Math.floor(restante / DENOM_10);
 restante %= DENOM_10;
 totalPiezas += b10;
+
+const b5 = Math.floor(restante / DENOM_5);
+restante %= DENOM_5;
+totalPiezas += b5;
+
+const b2 = Math.floor(restante / DENOM_2);
+restante %= DENOM_2;
+totalPiezas += b2;
+
+const m1 = Math.floor(restante / DENOM_1);
+restante %= DENOM_1;
+totalPiezas += m1;
+
+const salida = `100.000 x${b100}
+50.000 x${b50}
+20.000 x${b20}
+10.000 x${b10}
+5.000 x${b5}
+2.000 x${b2}
+1.000 x${m1}
+Total piezas: ${totalPiezas}`;
+
+console.log(salida);
