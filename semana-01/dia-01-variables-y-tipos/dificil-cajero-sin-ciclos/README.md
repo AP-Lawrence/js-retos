@@ -38,3 +38,27 @@ Ocho líneas en consola impresas mediante un único template literal:
 Una estrategia voraz consiste en tomar siempre la mayor cantidad posible de la denominación más alta disponible en cada paso. En este problema **garantiza el mínimo global de piezas** porque el sistema de pesos colombianos es un **sistema canónico**: cada denominación mayor se puede expresar como una combinación exacta y eficiente de las menores sin generar desperdicio (`100.000 = 2 × 50.000`, `50.000 = 2 × 20.000 + 10.000`, `20.000 = 2 × 10.000`, `10.000 = 2 × 5.000`, `5.000 = 2 × 2.000 + 1.000`).
 
 Por lo tanto, nunca conviene "dejar de usar" un billete más grande para intentar ahorrar piezas con billetes más pequeños. *(Por el contrario, en sistemas no canónicos —como monedas de `1`, `3` y `4` para formar `6`— el enfoque voraz fallaría al entregar `4 + 1 + 1` = 3 piezas en lugar del óptimo `3 + 3` = 2 piezas).*
+
+## Traza en tabla del ejemplo monto = 187000
+
+| Paso | Denominación | Operación (Math.floor) | Variable asignada | restante %= denom | totalPiezas (+=) |
+| :---: | :---: | :--- | :---: | :---: | :---: |
+| Inicio | — | — | — | 187000 | 0 |
+| 1 | 100.000 | Math.floor(187000 / 100000) | b100 = 1 | 87000 | 1 |
+| 2 | 50.000 | Math.floor(87000 / 50000) | b50 = 1 | 37000 | 2 |
+| 3 | 20.000 | Math.floor(37000 / 20000) | b20 = 1 | 17000 | 3 |
+| 4 | 10.000 | Math.floor(17000 / 10000) | b10 = 1 | 7000 | 4 |
+| 5 | 5.000 | Math.floor(7000 / 5000) | b5 = 1 | 2000 | 5 |
+| 6 | 2.000 | Math.floor(2000 / 2000) | b2 = 1 | 0 | 6 |
+| 7 | 1.000 | Math.floor(0 / 1000) | m1 = 0 | 0 | 6 |
+
+*Salida producida:*
+```text
+100.000 x1
+50.000 x1
+20.000 x1
+10.000 x1
+5.000 x1
+2.000 x1
+1.000 x0
+Total piezas: 6
