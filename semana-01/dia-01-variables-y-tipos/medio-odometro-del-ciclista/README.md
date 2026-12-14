@@ -123,3 +123,90 @@ Algoritmo OdometroCiclista
 
     Escribir "Recorrido: ", km, " km (", millasRedondeadas, " mi) | Duración: ", horas, " h ", minutosRestantes, " min | Velocidad: ", velocidadRedondeada, " km/h"
 FinAlgoritmo
+
+### 3. Velocidad promedio en km/h (1 decimal)
+
+Dada una distancia en kilómetros y una duración total en minutos, calcular la velocidad promedio en **km/h**, redondeando el resultado a **1 decimal**.
+
+### Entrada
+
+| Parámetro | Tipo   | Descripción                               |
+|-----------|--------|-------------------------------------------|
+| `km`      | number | Distancia en kilómetros (km ≥ 0).         |
+| `minutos` | number | Duración total en minutos (minutos > 0).  |
+
+### Salida
+
+| Parámetro             | Tipo   | Descripción                                   |
+|-----------------------|--------|-----------------------------------------------|
+| `velocidadRedondeada` | number | Velocidad promedio en km/h (1 decimal).       |
+
+### Restricciones
+
+- `km` es un número real no negativo (`km ≥ 0`).
+- `minutos` debe ser mayor que 0 (no se puede dividir entre 0).
+- El resultado debe redondearse a 1 decimal con `Math.round(valor * 10) / 10`.
+
+---
+
+## Solución explicada paso a paso
+
+```js
+function calcularVelocidad(km, minutos) {
+  const horasDecimales = minutos / 60;
+  const velocidadSinRedondear = km / horasDecimales;
+  const velocidadRedondeada = Math.round(velocidadSinRedondear * 10) / 10;
+  return velocidadRedondeada;
+}
+```
+
+### Pasos del algoritmo
+
+1. **Convertir los minutos a horas** dividiendo entre `60`, porque la velocidad se pide en km/**h**.
+2. **Dividir la distancia entre el tiempo** en horas: `velocidad = km / horas`.
+3. **Redondear a 1 decimal** con la técnica *multiply-round-divide*:
+   - Multiplicar por `10` para pasar el decimal deseado a la parte entera.
+   - Aplicar `Math.round()` para redondear al entero más cercano.
+   - Dividir entre `10` para volver a la escala original.
+4. **Devolver** el resultado.
+
+### Traza del ejemplo `km = 13`, `minutos = 35`
+
+| Paso | Operación                    | Valor           |
+|------|------------------------------|-----------------|
+| 1    | `35 / 60`                    | `0.583333...`   |
+| 2    | `13 / 0.583333...`           | `22.285714...`  |
+| 3a   | `22.285714... * 10`          | `222.85714...`  |
+| 3b   | `Math.round(222.85714...)`   | `223`           |
+| 3c   | `223 / 10`                   | `22.3`          |
+| 4    | Resultado final              | **22.3 km/h**   |
+
+---
+
+## Tabla de pruebas
+
+| #  | Entrada (`km`) | Entrada (`minutos`) | Resultado esperado | Resultado obtenido | ¿Pasa? |
+|----|---------------:|--------------------:|-------------------:|-------------------:|:------:|
+| 1  |          42.5  |                150  |               17   |               17   |   ✓    |
+| 2  |          10.0  |                 60  |               10   |               10   |   ✓    |
+| 3  |           0.0  |                 30  |                0   |                0   |   ✓    |
+| 4* |          25.0  |                 45  |             33.3   |             33.3   |   ✓    |
+| 5* |          13.0  |                 35  |             22.3   |             22.3   |   ✓    |
+
+> \* Casos propios (4 y 5).
+
+### Verificación manual de los casos propios
+
+- **Caso 4:** `45 / 60 = 0.75` → `25 / 0.75 = 33.333...` → redondeado → `33.3`
+- **Caso 5:** `35 / 60 = 0.58333...` → `13 / 0.58333... = 22.2857...` → redondeado → `22.3`
+
+---
+
+## Complejidad
+
+| Tipo     | Big O    | Justificación                                                                                       |
+|----------|----------|-----------------------------------------------------------------------------------------------------|
+| Temporal | **O(1)** | Se hacen siempre las mismas 4 operaciones (`/`, `/`, `*` y `round`, `/`), sin importar la entrada.    |
+| Espacial | **O(1)** | Solo se usan variables auxiliares (`horasDecimales`, `velocidadSinRedondear`, `velocidadRedondeada`). |
+
+El cálculo es una fórmula directa sin bucles ni recursión, por lo que tanto el tiempo como el espacio son constantes.
