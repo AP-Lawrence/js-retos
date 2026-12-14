@@ -81,3 +81,45 @@ function kmToMillas(km) {
 | Espacial | **O(1)** | Solo se usa una variable auxiliar (`millas`); no se crean estructuras de datos adicionales.              |
 
 La conversión es una fórmula directa sin bucles ni recursión, por lo que tanto el tiempo como el espacio son constantes.
+
+# Reto Medio: Odómetro del ciclista
+
+## Enunciado resumido
+Programa en JavaScript para un club de ciclismo de Medellín que transforma los kilómetros recorridos (`km`) y la duración total en minutos (`minutos`) de una salida en un resumen legible de una sola línea.
+
+- **Entradas:** Dos constantes declaradas al inicio de `index.js`: `km` (número decimal `>= 0`) y `minutos` (entero `> 0`).
+- **Salida:** Una cadena de texto con el formato exacto:  
+  `Recorrido: <km> km (<millas> mi) | Duración: <horas> h <minutos> min | Velocidad: <velocidad> km/h`
+- **Restricciones:**
+  - Usar únicamente `const` y `let` (prohibido `var`).
+  - No utilizar condicionales (`if`, ternarios, `switch`) ni ciclos (`for`, `while`).
+  - Redondear las millas a 2 decimales con `Math.round(valor * 100) / 100` y la velocidad a 1 decimal con `Math.round(valor * 10) / 10`.
+  - Calcular horas completas con `Math.floor(minutos / 60)` y minutos sobrantes con `minutos % 60`.
+  - Construir la salida usando un único template literal (sin concatenación con `+`).
+  - Nombrar todas las variables y constantes de forma descriptiva en `camelCase`.
+
+---
+
+## Análisis (fórmulas estilo PSeInt)
+
+```text
+Algoritmo OdometroCiclista
+    Definir km, minutos Como Real
+    Definir millasSinRedondear, millasRedondeadas Como Real
+    Definir horas, minutosRestantes Como Entero
+    Definir velocidadSinRedondear, velocidadRedondeada Como Real
+
+    // 1. Conversión de kilómetros a millas (1 km = 0.621371 mi)
+    millasSinRedondear <- km * 0.621371
+    millasRedondeadas <- redon(millasSinRedondear * 100) / 100
+
+    // 2. Conversión de minutos totales a horas y minutos
+    horas <- trunc(minutos / 60)
+    minutosRestantes <- minutos MOD 60
+
+    // 3. Cálculo de velocidad promedio en km/h (1 decimal)
+    velocidadSinRedondear <- km / (minutos / 60)
+    velocidadRedondeada <- redon(velocidadSinRedondear * 10) / 10
+
+    Escribir "Recorrido: ", km, " km (", millasRedondeadas, " mi) | Duración: ", horas, " h ", minutosRestantes, " min | Velocidad: ", velocidadRedondeada, " km/h"
+FinAlgoritmo
