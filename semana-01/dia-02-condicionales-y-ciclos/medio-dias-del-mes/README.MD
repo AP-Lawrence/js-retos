@@ -62,3 +62,29 @@ Expresión evaluada: `(A && B) || C`, donde:
 | 4 | `false \|\| (1900 % 400 === 0)` (`false`) | `esBisiesto = false` |
 | 5 | `switch (2)` → `esBisiesto ? 29 : 28` | `dias = 28` |
 | 6 | `console.log(dias)` | **`28`** |
+
+---
+
+## Tabla de pruebas
+
+| # | Entrada (`mes`, `anio`) | Resultado esperado | Resultado obtenido | ¿Pasa? |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | `mes = "2"`, `anio = "2024"` | `29` | `29` | ✓ |
+| 2 | `mes = "2"`, `anio = "1900"` | `28` | `28` | ✓ |
+| 3 | `mes = "2"`, `anio = "2000"` | `29` | `29` | ✓ |
+| 4 | `mes = "11"`, `anio = "2026"` | `30` | `30` | ✓ |
+| 5 | `mes = "13"`, `anio = "2026"` | `Entrada inválida: el mes debe estar entre 1 y 12.` | `Entrada inválida: el mes debe estar entre 1 y 12.` | ✓ |
+| 6 | `mes = "abc"`, `anio = "2026"` | `Entrada inválida: el mes debe ser un número.` | `Entrada inválida: el mes debe ser un número.` | ✓ |
+| 7* | `mes = "12"`, `anio = "2026"` | `31` | `31` | ✓ |
+| 8* | `mes = "5"`, `anio = "-2024"` | `Entrada inválida: el año debe ser un entero positivo.` | `Entrada inválida: el año debe ser un entero positivo.` | ✓ |
+
+> \* Casos propios (7 verifica los meses de 31 días y 8 verifica la validación de año negativo).
+
+---
+
+## Complejidad
+
+| Tipo | Big O | Justificación |
+| :--- | :---: | :--- |
+| **Temporal** | **O(1)** | El programa ejecuta siempre una cantidad fija de validaciones, una expresión lógica con 3 operaciones de módulo y una evaluación directa en `switch`, sin importar el valor del año. No existen ciclos ni recursión. |
+| **Espacial** | **O(1)** | Solo se almacenan variables primitivas fijas en memoria (`mesEntrada`, `anioEntrada`, `mes`, `anio`, `esBisiesto` y `dias`). No se crean arreglos ni estructuras dinámicas. |
