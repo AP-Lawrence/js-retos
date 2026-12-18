@@ -64,3 +64,28 @@ Un ISBN-10 consta de 10 caracteres (9 dígitos iniciales y un dígito de control
 | `9` | `"X"` | `10` | `1` | `10` | `220` |
 
 **Verificación final:** `220 % 11 === 0` → **`true`**.
+
+---
+
+## Tabla de pruebas
+
+| # | Entrada (`isbn`) | Resultado esperado | Resultado obtenido | ¿Pasa? |
+| :---: | :--- | :---: | :---: | :---: |
+| 1 | `"0306406152"` | `true` | `true` | ✓ |
+| 2 | `"123456789X"` | `true` | `true` | ✓ |
+| 3 | `"0306406153"` | `false` | `false` | ✓ |
+| 4 | `"12345"` | `false` | `false` | ✓ |
+| 5 | `"X123456789"` | `false` | `false` | ✓ |
+| 6* | `"123456789x"` | `true` | `true` | ✓ |
+| 7* | `"03064A6152"` | `false` | `false` | ✓ |
+
+> \* Casos propios (6 valida `"x"` minúscula en la posición 9 mediante `toUpperCase()`, y 7 valida rechazo de letras en posiciones intermedias).
+
+---
+
+## Complejidad
+
+| Tipo | Big O | Justificación |
+| :--- | :---: | :--- |
+| **Temporal** | **O(1)** | Si la longitud de `isbn` es distinta de `10`, la función retorna de inmediato en tiempo constante. Cuando la longitud es `10`, el ciclo `for` ejecuta como máximo **10 iteraciones fijas**, y cada llamada a `valorCaracter` y `esDigito` hace un número constante de comparaciones. *(Generalizado a un código de longitud variable $n$, sería `O(n)`).* |
+| **Espacial** | **O(1)** | Solo se reservan variables primitivas locales (`suma`, `i` y `valor`) y una profundidad de pila fija de 3 llamadas. No se crean arreglos ni estructuras proporcionales a la entrada. |
