@@ -46,3 +46,26 @@ Programa en JavaScript que resuelve el problema clásico de las **Torres de Han�
 
 **Verificación:** `2 ** 3 - 1 = 7` → **`Total: 7`**.
 
+---
+
+## Tabla de pruebas
+
+| # | Entrada (`n`, `imprimir`) | Fórmula `2^n - 1` | Resultado esperado | Resultado obtenido | ¿Pasa? |
+| :---: | :--- | :---: | :--- | :--- | :---: |
+| 1 | `n = 1`, `imprimir = true` | `1` | `Mover disco 1 de A a C` · `Total: 1` | `Mover disco 1 de A a C` · `Total: 1` | ✓ |
+| 2 | `n = 3`, `imprimir = true` | `7` | `7` movimientos (inicia `1: A→C`, `2: A→B`) · `Total: 7` | `7` movimientos (inicia `1: A→C`, `2: A→B`) · `Total: 7` | ✓ |
+| 3 | `n = 0`, `imprimir = true` | `0` | `Sin movimientos` · `Total: 0` | `Sin movimientos` · `Total: 0` | ✓ |
+| 4 | `n = 20`, `imprimir = false` | `1048575` | Sin lista de pasos · `Total: 1048575` | Sin lista de pasos · `Total: 1048575` | ✓ |
+| 5* | `n = 2`, `imprimir = true` | `3` | `1: A→B`, `2: A→C`, `1: B→C` · `Total: 3` | `1: A→B`, `2: A→C`, `1: B→C` · `Total: 3` | ✓ |
+| 6* | `n = 11`, `imprimir = true` | `2047` | Sin lista de pasos (`n > 10`) · `Total: 2047` | Sin lista de pasos (`n > 10`) · `Total: 2047` | ✓ |
+
+> \* Casos propios (5 valida una torre intermedia de 2 discos y 6 comprueba la restricción de omitir la impresión cuando `n > 10` incluso con `imprimir = true`).
+
+---
+
+## Complejidad
+
+| Tipo | Big O | Justificación |
+| :--- | :---: | :--- |
+| **Temporal** | **O(2ⁿ)** | Cada llamada `hanoi(n)` genera dos llamadas recursivas de tamaño `n - 1` más un trabajo constante (`alMover`): $T(n) = 2T(n - 1) + 1$, cuya solución exacta es $2^n - 1$ movimientos. Cada disco adicional duplica el tiempo de ejecución. |
+| **Espacial** | **O(n)** | No se usan arreglos ni estructuras dinámicas; la memoria depende únicamente de la profundidad máxima del **Call Stack**, que alcanza a lo sumo `n + 1` marcos activos en simultáneo antes de comenzar a retornar. |
