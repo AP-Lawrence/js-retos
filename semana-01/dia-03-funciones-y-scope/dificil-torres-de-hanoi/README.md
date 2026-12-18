@@ -63,14 +63,6 @@ Programa en JavaScript que resuelve el problema clásico de las **Torres de Han�
 
 ---
 
-## Depuración: Call Stack con `n = 3`
-
-![Captura del Call Stack en el caso base con n = 3](./call-stack-n3.png)
-
-En el momento en que `hanoi` alcanza el caso base (`n = 0`), la pila de llamadas mantiene exactamente `n + 1 = 4` marcos activos simultáneamente (`n = 3 → n = 2 → n = 1 → n = 0`), lo que confirma visualmente el crecimiento lineal de la memoria en la pila.
-
----
-
 ## Complejidad
 
 | Tipo | Big O | Justificación |
