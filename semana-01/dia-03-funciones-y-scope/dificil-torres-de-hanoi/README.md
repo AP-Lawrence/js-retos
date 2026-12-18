@@ -45,3 +45,4 @@ Programa en JavaScript que resuelve el problema clásico de las **Torres de Han�
 | 7 | `hanoi(1, "A", "C", "B")` | `Mover disco 1 de A a C` | `7` |
 
 **Verificación:** `2 ** 3 - 1 = 7` → **`Total: 7`**.
+
